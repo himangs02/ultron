@@ -1,0 +1,5 @@
+Pillow>=11
+psutil>=7
+numpy>=1.26
+Jinja2>=3
+typing-extensions>=4.5

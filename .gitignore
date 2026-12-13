@@ -1,0 +1,27 @@
+# Runtime and personal data
+/engine/
+/From phone/
+/To phone/
+/My shortcuts/
+/routines.json
+/routines.tmp
+*.lnk
+*.log
+*.gguf
+*.zip
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# Python and editors
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

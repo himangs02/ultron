@@ -1,0 +1,484 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ultron Remote</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1115;color:#edf6f5;font:16px system-ui;--mint:#ff5159}main{max-width:480px;margin:auto;padding: max(26px,env(safe-area-inset-top)) 20px 40px}header,.row,a{display:flex;align-items:center;justify-content:space-between;gap:9px}header{font-weight:800;letter-spacing:3px}small,h2{font:600 12px system-ui;letter-spacing:1.4px;color:#a7b8bd}small{letter-spacing:0;border:1px solid #384449;border-radius:30px;padding:6px 12px}small.live{color:var(--mint)}h1{font-size:32px;letter-spacing:-1.2px;margin:12px 0;overflow-wrap:anywhere}h2{margin:26px 0 12px;text-transform:uppercase}p{color:#afbdc3;line-height:1.55}button,input,a{font:600 16px system-ui;color:inherit;border:none;background:#202a31;border-radius:17px;min-height:54px;touch-action:manipulation;cursor:pointer;flex:1}button:active,a:active{background:#37484f;transform:scale(.96)}button:focus-visible,a:focus-visible{outline:3px solid white}.primary{background:var(--mint);color:#09201c}.primary:active{background:#ec424b}form button,input{width:100%;margin-top:14px}input{font:26px monospace;letter-spacing:6px;text-align:center;height:72px}svg{width:25px;height:25px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.art{display:block;margin:5vh auto 3vh;width:100%;height:155px;color:var(--mint);background:radial-gradient(ellipse,#164039,transparent 70%)}article{padding:16px;border-radius:26px;background:#161e24}.play button{height:72px;border-radius:40px}.play svg{fill:currentColor;stroke:none;width:32px;height:32px}.row+.row{margin-top:12px}.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}.apps button{text-align:left;padding:14px;font-size:15px}.apps svg{color:var(--mint);margin-right:9px}a{text-decoration:none;padding:15px;margin:18px 0}#stop{width:100%;background:transparent;color:#ffaaa1;border:1px solid #543d40}#msg{text-align:center;font-size:14px;color:var(--mint);min-height:22px;margin:10px 0}
+#desktop{margin:16px 0}summary{padding:16px;background:#203632;color:var(--mint);border-radius:16px;font-weight:650;cursor:pointer}
+#pad{height:clamp(155px,28vh,280px);background:radial-gradient(#46615e 1px,transparent 1.3px) center/16px 16px,#142123;border:1px solid #3a6258;border-radius:18px;display:grid;place-items:center;margin:12px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pad span{background:#142123;padding:12px;text-align:center;line-height:1.6;color:#b1d7cd;pointer-events:none;font-size:14px;border-radius:12px}
+#pad.active{border-color:var(--mint)}#typing{margin:0;font:16px system-ui;letter-spacing:normal;text-align:left;padding:12px;min-width:0;height:52px;flex:3;cursor:text}
+#feedback{min-height:20px;color:var(--mint);font-size:14px;margin-top:10px}
+#desktop p{font-size:14px}#desktop button{font-size:15px}
+#viewer{background:#162328;border:1px solid #2f4749;padding:12px;border-radius:18px;margin:16px 0}
+#viewer button{min-height:44px;font-size:14px;padding:0 14px;flex:none}
+#viewer strong{font-size:15px}#frame{width:100%;margin:12px 0 0;border-radius:8px}
+#viewstate{font-size:13px;color:var(--mint)}
+@media(orientation:landscape){main:has(#frame:not([hidden])){max-width:920px}main:has(#frame:not([hidden])) #frame{max-height:70vh;object-fit:contain}}
+[hidden]{display:none!important}body{background:radial-gradient(ellipse at 12% 0%,#183233,transparent 490px),#0a1014;min-height:100dvh}main{max-width:580px;padding-bottom:130px}header{padding-bottom:16px;border-bottom:1px solid #ffffff18}header span:before{content:"";display:inline-block;width:16px;height:15px;border:4px solid var(--mint);border-top:none;border-radius:0 0 12px 12px;margin-right:10px;vertical-align:middle}header span:after{content:'  /  06';font:12px monospace;color:#84ada7}small.live{background:#0c2322}h1{font-size:30px;margin:4px 0 16px}h2{margin-top:18px}#metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#metrics div{background:#ffffff09;border:1px solid #ffffff12;border-radius:16px;padding:12px;color:#a5b9bd;font-size:12px}#metrics strong{display:block;font-size:21px;color:white;margin:5px 0 9px;font-variant-numeric:tabular-nums}meter{display:block;width:100%;height:6px;appearance:none;background:#304042;border:0;border-radius:9px}meter::-webkit-meter-bar{background:#304042;border:0}meter::-webkit-meter-optimum-value{background:var(--mint);border-radius:9px}#metrics div:nth-child(2) meter::-webkit-meter-optimum-value{background:#a4abff}#metrics div:last-child meter::-webkit-meter-optimum-value{background:#f3c881}
+nav{position:fixed;z-index:4;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,580px);display:flex;background:#121b21fa;border-top:1px solid #344246;padding:9px 6px max(12px,env(safe-area-inset-bottom))}nav button{background:transparent;color:#9cabba;font-size:11px;border-radius:14px;padding:5px 1px}nav svg{display:block;margin:0 auto 4px;width:22px}nav button.selected{background:#213732;color:var(--mint)}
+#viewer{border-color:#38625b;background:linear-gradient(118deg,#183933,#15252b)}#viewer.full{position:fixed;inset:0;z-index:10;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;align-items:stretch;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#05090b}#viewer.full #frame{flex:1;min-height:0;max-height:none;object-fit:contain}#viewer .row{gap:6px}#viewer button{padding:0 10px}#frame{touch-action:manipulation;cursor:crosshair}#viewer.full strong{display:none}#expand{background:#304741}#msg:not(:empty){position:fixed;bottom:94px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:10px 16px;background:#253c3c;border-radius:20px;z-index:12}#stop{margin:24px 0 0}
+.page p,.sub{font-size:14px;line-height:1.5;color:#afbdc3}.page input:not(#typing),select{display:block;background:#1c292f;color:#edf6f5;border:1px solid #405059;width:100%;height:50px;min-width:0;border-radius:13px;font:16px system-ui;letter-spacing:0;text-align:left;padding:10px;margin:8px 0 12px}.page input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle;margin:6px;accent-color:var(--mint)}.wide{width:100%;margin:8px 0}.line{padding:14px 0;border-bottom:1px solid #ffffff18;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.45}.line .row{margin-top:8px}.line button{font-size:13px;min-height:44px}.bubble{border-radius:19px;background:#1c2931;max-width:92%;padding:13px 16px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.mine{background:#20433c;margin-left:auto}#log{max-height:36dvh;overflow:auto}#assistant textarea{width:100%;margin:12px 0;background:#182329;border:1px solid #48615d;border-radius:16px;padding:14px;color:white;font:16px system-ui;resize:vertical}#voice.active{background:#f2cd91;color:#142121}#stepList button{margin:4px;font-size:14px;padding:10px;min-height:42px}#events{font-variant-numeric:tabular-nums;font-size:14px}#statsline{margin:10px 0}button:disabled{opacity:.6}#statusNote{color:var(--mint);font-size:13px}#nameplate{letter-spacing:-1px}#panel>.page>h1{margin-top:22px}#viewer label{font-size:13px;display:block;margin-top:6px}#viewer input[type=checkbox]{display:inline;width:18px;height:18px;margin:0 6px;vertical-align:middle}#downloads button{overflow-wrap:anywhere}#viewer.full #frame{width:100%;height:0}#viewer.full .row{justify-content:flex-end}#viewer.full #viewstate{margin-right:auto}nav{background:#121b21}#viewer .row strong{font-size:14px}#viewer .row{flex-wrap:wrap}#viewer.full .row{flex-wrap:nowrap}#viewer.full{width:100%;height:100dvh}#viewer.full::backdrop{background:#05090b}/* Carbon */
+:root{color-scheme:dark}body{--mint:#ff5159;--rim:#37393c;background:#0d0e10;color:#f6f7f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{padding: max(17px,env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom));max-width:540px}
+header{padding:0 2px 16px;border:none}header span{font-size:17px;letter-spacing:3.5px;font-weight:900;display:flex;align-items:center;gap:9px;font-style:italic}
+header span:after,header span:before{display:none}header svg{width:31px;height:31px;stroke:none;fill:var(--mint)}
+small,small.live{background:transparent;border:0;color:#bbbdbf;padding:0;font:500 12px system-ui}small.live{color:var(--mint)}
+h2,#remote h2{font:600 11px system-ui;color:#aaaeb3;letter-spacing:1.7px;margin:21px 2px 11px}
+h1,.page>h1{font-weight:700;letter-spacing:-1.4px}
+#instrument{display:flex;justify-content:space-between;align-items:center;position:relative;padding:18px 11px 18px 18px;border-radius:25px;isolation:isolate;overflow:hidden;border:1px solid #404245;background:linear-gradient(120deg,#2a2c2f,#191a1d 75%);box-shadow:inset 0 1px #ffffff16,0 6px 18px #0003}
+#instrument:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#ffffff23 .7px,transparent .9px) 0 0/6px 6px;mask-image:linear-gradient(90deg,transparent 22%,#000)}
+#instrument>div:first-child{min-width:0;flex:1}
+#instrument h2{margin:0 0 3px;display:flex;align-items:center;gap:7px;font-size:10px}
+#instrument h2 svg{width:17px;height:17px}
+#nameplate{font-size:clamp(19px,5.6vw,29px);line-height:1.16;letter-spacing:-.8px;margin:0 0 13px}
+#metrics{display:grid;grid-template-columns:1fr;gap:6px;max-width:158px}
+#metrics div{display:flex;align-items:center;gap:7px;color:#ced0d1;padding:0;border:none;background:none;font-size:12px}
+#metrics div:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--color)}
+#metrics strong{margin:0 0 0 auto;font:600 13px ui-monospace,monospace}#metrics meter{display:none}
+#metrics div:nth-child(1),.g0{--color:var(--mint)}#metrics div:nth-child(2),.g1{--color:#ff9196}#metrics div:nth-child(3),.g2{--color:#ffd0ce}
+#statsline{margin:11px 0 0;font:11px ui-monospace,monospace;color:#b0b4ba;line-height:1.4}
+#dial{width:45%;height:auto;flex:none;transform:rotate(-90deg);overflow:visible}
+#dial .reading{stroke:var(--color);stroke-width:7;transition:stroke-dashoffset .6s ease}#dial .rail{stroke:#ffffff14;stroke-width:7}
+#dial .ticks{stroke:#bfc2c7;stroke-width:3;stroke-linecap:butt}
+button,a,summary,article,#viewer,#expand,#pad span,#assistant textarea,select,.page input:not(#typing),#typing,input,.bubble,#msg:not(:empty){border-radius:15px;background:#222427;color:#f7f8f9;border:1px solid #353739;box-shadow:inset 0 1px #ffffff08}
+button,summary,a{font-size:15px;font-weight:600;transition:transform .16s,background .16s}
+button:active,summary:active,a:active{background:#393c40;transform:scale(.96)}
+.primary,#viewer #watch{background:var(--mint);color:#140507;border-color:#ff737a;font-weight:750}
+#viewer{margin:13px 0 8px;padding:10px 12px 10px 15px;border-radius:19px}
+#viewer strong,summary{display:flex;align-items:center;gap:11px;font-size:15px!important}
+#viewer strong svg,summary svg{color:var(--mint);width:22px;height:22px}
+#viewstate{color:#adb0b4;font-size:12px}#viewer #watch{border-radius:12px;padding:0 20px}
+#desktop{margin:0}summary{min-height:59px;padding:12px 15px;border-radius:19px;list-style:none}
+summary::-webkit-details-marker{display:none}summary:after{content:"";width:8px;height:8px;transform:rotate(45deg);border:solid #ccc;border-width:0 2px 2px 0;margin:0 6px 4px auto}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:-3px}
+#pad{background:radial-gradient(#4b4e52 1px,transparent 1.3px) center/14px 14px,#17191b;border-color:#444}
+#remote article{background:#191b1e;border-radius:24px;padding:12px;box-shadow:inset 0 1px #ffffff10}
+#transport{justify-content:center;gap:10%}#transport button{background:transparent;border:none;box-shadow:none;min-height:50px;height:60px;flex:0 0 60px;color:#fafaf8}
+#transport svg{width:26px;height:26px}#transport button.primary{background:var(--mint);color:#140507;border-radius:50%;box-shadow:0 3px 12px #0007,inset 0 2px 2px #ffffff55}
+#volume{gap:7px;margin-top:12px}#volume button{background:linear-gradient(#303236,#25272b);border-radius:13px;min-height:45px}
+#volume svg{width:21px}#apps{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#apps button{padding:12px 1px 10px;text-align:center;font-size:12px;font-weight:500;border-radius:17px}
+#apps svg{display:block;margin:0 auto 7px;color:#ff7179}#apps button:nth-child(2) svg{color:#ff9196}#apps button:nth-child(3) svg{color:#ff626d}#apps button:last-child svg{color:#ffb4af}
+nav{width:min(calc(100% - 22px),510px);border:1px solid #46484d;border-radius:23px;background:#222326f7;box-shadow:0 6px 24px #000a;backdrop-filter:blur(18px);bottom:max(10px,env(safe-area-inset-bottom));padding:6px}
+nav button{border:0;box-shadow:none;min-width:0;color:#b2b4bc;background:none;font-size:11px}
+nav button.selected{background:#47181e;color:var(--mint)}
+.page p,.sub,p{color:#b8bbc1}#stop{color:#ff9e90;background:#231a1b;border-color:#503635}
+.page input[type=checkbox]{accent-color:var(--mint)}#assistant textarea:focus,input:focus,select:focus{outline:1px solid var(--mint)}
+#assistant .mine{background:#491c24;border-color:#82333d}
+#pair{padding:10px;text-align:center}#pair .art{color:var(--mint);background:radial-gradient(ellipse,#621c29,transparent 67%);height:190px}
+#pair rect{fill:#17191a}#pair h1{font-size:34px}#pair input{background:#17181b}#pair button{height:58px}
+#pick{height:auto;padding:16px;border-style:dashed}#pick::file-selector-button{padding:10px;border:0;border-radius:8px;margin-right:10px}
+#events .line{border-left:2px solid var(--mint);padding-left:12px;margin:12px 0}
+#statusNote{color:#cbd3c1}#msg:not(:empty){bottom:calc(93px + env(safe-area-inset-bottom))}
+@media(max-width:360px){main{padding-inline:11px}#instrument{padding:15px 9px 15px 13px}#viewer strong{gap:6px}#viewer #watch{padding:0 12px}#apps button{font-size:11px}nav button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#assistant label{display:flex;align-items:center;gap:10px;margin-bottom:8px}#assistant #speak,#viewer #tapEnable{display:inline-block;appearance:auto;width:21px;height:21px;margin:0;accent-color:var(--mint);padding:0}
+#viewer #tapLabel{display:flex;align-items:center;gap:8px;min-height:40px}
+#transfer #pick{height:auto;padding:16px;border:1px dashed #696d70;background:#191a1c}
+#pick::file-selector-button{background:#35393c;color:#fff}
+html{scroll-padding-bottom:130px}body:has(#panel:not([hidden])):after{content:'';position:fixed;bottom:0;left:0;right:0;height:calc(92px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(transparent,#0d0e10 32%);z-index:3}
+#remote>a{margin-top:35px}#remote>a,#stop{font-size:14px}
+#assistant h1{display:flex;align-items:center;justify-content:space-between}
+#assistant h1:after{content:"";height:38px;width:100px;background:repeating-linear-gradient(to right,var(--mint) 0 3px,transparent 3px 6px);clip-path:polygon(0 45%,10% 34%,15% 48%,25% 15%,31% 44%,40% 0,50% 40%,60% 25%,68% 46%,75% 10%,82% 42%,90% 29%,100% 47%,100% 53%,90% 71%,82% 58%,75% 90%,68% 54%,60% 75%,50% 60%,40% 100%,31% 56%,25% 85%,15% 52%,10% 66%,0 55%)}
+@media(prefers-reduced-motion:no-preference){#assistant:has(#voice.active) h1:after{animation:listen .45s ease-in-out infinite alternate}@keyframes listen{to{transform:scaleY(.35)}}}
+#viewer.full{border:none;border-radius:0}#viewer.full #frame{margin:0}
+@media(max-width:360px){#apps button{font-size:10px}#instrument #statsline{font-size:10px}#viewer strong{font-size:13px!important}}
+nav button.selected,small.live,#statusNote{color:#ff8187}#instrument{background:linear-gradient(120deg,#302528,#1e191c 75%)}#watch:active,button.primary:active{background:#ff737a}#guide button{min-height:44px;font-size:13px;margin:3px;padding:8px 11px;overflow-wrap:anywhere;max-width:95%}#guide{margin-bottom:12px}#guide[open]{padding-bottom:10px}#available{max-height:205px;overflow:auto}#guide summary{color:#ff8187}#guide button:active{background:#512026}</style>
+<main><header><span><svg viewBox="0 0 24 24" aria-hidden=true><path d="M2 3h5l-1 9q0 6 6 6t6-6l1-9h5l-1 10q-1 10-12 10T1 12zM10 3h6l-1 10-3 2-3-2z"/></svg>ULTRON</span><small id=state>Unpaired</small></header>
+<form id=pair><svg class=art viewBox="0 0 240 150" aria-hidden=true><g opacity=".27"><circle cx="120" cy="75" r="72"/><circle cx="120" cy="75" r="55"/></g><rect x="66" y="43" width="99" height="62" rx="5" fill="#101d20"/><path d="M58 110h114l-7 6H65Z M96 64v12q0 22 22 22t22-22V64M107 64v13q0 10 11 10t11-10V64"/><rect x="148" y="64" width="35" height="62" rx="6" fill="#101d20"/><path d="M162 120h7m-11-26 6 6 11-12"/></svg>
+<h1>Pair your laptop</h1><p>Start Ultron on Windows and enter the eight digits shown in its window.</p><input id=pin aria-label="Pairing code" placeholder="00000000" inputmode=numeric autocomplete=off maxlength=8 pattern="[0-9]{8}" required><button class=primary>Connect</button></form>
+<section id=panel hidden><div id=remote class=page><section id=instrument><div><h2><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 5h16v12H4zM2 20h20"/></svg>Windows laptop</h2><h1 id=nameplate></h1>
+<div id=metrics></div><div id=statsline class=sub></div></div><svg id=dial viewBox="0 0 160 160" aria-hidden=true><circle class=ticks cx="80" cy="80" r="77" pathLength="120" stroke-dasharray=".26 .74"/><circle class=rail cx="80" cy="80" r="66"/><circle class="reading g0" cx="80" cy="80" r="66" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><circle class=rail cx="80" cy="80" r="54"/><circle class="reading g1" cx="80" cy="80" r="54" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><circle class=rail cx="80" cy="80" r="42"/><circle class="reading g2" cx="80" cy="80" r="42" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><g transform="rotate(90 80 80)" stroke="#f7f8fa" stroke-width="3"><path d="M58 81h11l6-13 9 25 6-12h12"/></g></svg></section><div id=viewer hidden><div class=row><strong><svg viewBox="0 0 24 24" aria-hidden=true><path d="M2 4h20v13H2zM8 21h8m-4-4v4"/></svg>Live screen</strong><span id=viewstate role=status>Paused</span><button id=expand hidden>Expand</button><button id=watch class=primary>View</button></div>
+<p hidden id=viewhelp>Screen sharing is off. Stop Ultron, reopen Start Ultron.cmd on Windows and type LIVE at the first prompt. Then refresh Safari and pair again.</p><label id=tapLabel hidden><input type=checkbox id=tapEnable> Tap screen to click</label><img hidden id=frame alt="Windows primary display"></div>
+<details id=desktop hidden><summary><svg viewBox="0 0 24 24" aria-hidden=true><path d="M2 4h20v16H2zM2 15h20M12 15v5"/></svg>Touchpad &amp; keyboard</summary>
+<p id=disabled>Restart Ultron on Windows and type INPUT at the first prompt to allow desktop control.</p>
+<div id=tools hidden>
+<div id=pad><span>Slide to move · Tap to click<br>Two fingers to scroll</span></div>
+<div class=row><button id=left>Left click</button><button id=right>Right click</button></div>
+<p>Click a text field on your laptop first. Text goes to the active window.</p>
+<div class=row><input id=typing maxlength=120 placeholder="Type here" aria-label="Text for Windows" autocomplete=off><button class=primary id=send>Send</button></div>
+<div class=row><button id=backspace>Backspace</button><button id=enter>Enter ↵</button></div>
+<div role=status id=feedback></div></div></details>
+<h2>Media controls</h2><article><div class="row play" id=transport></div><div class=row id=volume></div></article>
+<h2>Open on laptop</h2><div class=apps id=apps></div>
+<a href="https://remotedesktop.google.com/access" target=_blank rel=noopener>Chrome Remote Desktop <span>↗</span></a>
+</div>
+<div id=assistant class=page hidden><h1>Assistant</h1>
+<p>Try “Open Spotify and then open Chrome” or “Search YouTube for piano lessons”. Review the steps before running them.</p>
+<details id=guide><summary>Commands &amp; shortcuts</summary>
+<p>Choose an example to edit it, then tap Send. You can also ask questions here.</p>
+<div id=examples></div>
+<h2>Apps, folders &amp; sites</h2><div id=available></div>
+<p>For a custom command, save a routine or place a trusted Windows .lnk file in the Ultron folder’s <b>My shortcuts</b> directory. Restart Ultron, then say “Open” and its name.</p></details>
+<div id=log role=log></div>
+<textarea id=question rows=2 maxlength=480 placeholder="Ask Ultron…" aria-label="Message"></textarea>
+<div class=row><button id=voice>Listen</button><button class=primary id=ask>Send</button></div>
+<p id=statusNote>Tap Listen once per request, then say “Ultron” followed by a request. Speech recognition may use your browser’s online service.</p>
+<label><input type=checkbox id=speak> Speak replies</label><button class=wide id=clearChat>Clear chat</button></div>
+<div id=transfer class=page hidden><h1>File transfer</h1><p>Send a file to the laptop’s <b>From phone</b> folder. Maximum 12 MB. Use a simple file name starting with a letter or number.</p>
+<input id=pick type=file aria-label="Choose file" accept=".jpg,.jpeg,.png,.heic,.webp,.txt,.pdf,.mp3,.mp4,.mov,.docx,.xlsx,.pptx"><button class="wide primary" id=upload>Send to laptop</button><p role=status id=transferNote></p>
+<h2>From laptop</h2><p>Place files in <b>To phone</b> inside the Ultron folder on Windows, then refresh.</p><button id=refresh class=wide>Refresh files</button><div id=downloads></div></div>
+<div id=routines class=page hidden><h1>Routines</h1><p>Combine up to six actions. Scheduled runs use laptop time while Ultron is active. Re-enable schedules after a restart.</p>
+<div id=jobs></div><h2>Build a routine</h2>
+<label>Name<input id=jobName maxlength=32 placeholder="Morning focus"></label>
+<label>Action<select id=action></select></label><button id=addStep class=wide>+ Add step</button><div id=stepList></div>
+<p>Tap a step to remove it.</p><label>Daily time · optional<input id=when type=time></label>
+<button class="wide primary" id=saveJob>Save routine</button><div id=jobNote role=status></div></div>
+<div id=activity class=page hidden><h1>Activity</h1><article><strong id=sessions></strong><p>To pair another browser, press P in the Windows launcher. Use the new code within two minutes. All sessions share the same controls and end together.</p></article><h2>Alerts &amp; history</h2><p>Low battery, high memory use, low storage, transfers and routine results appear here while connected.</p><div id=events></div></div>
+<nav aria-label="Dashboard"></nav><button id=stop>Stop Ultron on laptop</button></section><p id=msg role=status></p></main>
+<script>
+const $=id=>document.getElementById(id)
+let token=sessionStorage.ultron||'',busy=false
+function add(group,id,label,path){
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',label)
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden=true><path d="'+path+'"/></svg>'+(group==='apps'?label:'')
+ if(id==='play')b.className='primary'
+ b.onclick=()=>control(id,label)
+ $(group).append(b)
+}
+add('transport','previous','Previous','M5 5h3v14H5zM19 5 8 12l11 7z')
+add('transport','play','Play or pause','M3 4v16l11-8zM15 5h2v14h-2zM19 5h2v14h-2z')
+add('transport','next','Next','M16 5h3v14h-3zM5 5l11 7-11 7z')
+const speaker='M2 9h4l5-4v14l-5-4H2z'
+add('volume','down','Volume down',speaker+'M15 12h7')
+add('volume','mute','Toggle mute',speaker+'M16 9l6 6m0-6-6 6')
+add('volume','up','Volume up',speaker+'M15 12h7m-3.5-3.5v7')
+add('apps','files','Explorer','M2 6h8l2 2h10v12H2zM2 11h20')
+add('apps','notes','Notepad','M5 4h14v17H5zM9 2v4m6-4v4M9 11h6m-6 4h4')
+add('apps','calc','Calculator','M5 2h14v20H5zM9 6h6m-6 5h.1m5.9 0h.1M9 16h.1m5.9 0h.1')
+add('apps','paint','Paint','M12 2a10 10 0 1 0 0 20c6 0-3-7 5-7s6-13-5-13M7 10h1m3-4h1m4 3h1')
+function reset(){pauseView();$('clearChat').click();$('navremote').click();$('tapEnable').checked=false;queue.length=0;$('typing').value='';$('desktop').open=false;token='';sessionStorage.removeItem('ultron');$('panel').hidden=true;$('pair').hidden=false;$('state').className='';$('state').textContent='Unpaired'}
+async function api(path,value=''){
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(value),signal:AbortSignal.timeout(['chat','download'].includes(path)?90000:8000)})
+ if(r.status===401)reset()
+ if(path==='download'&&r.ok)return r.blob()
+ if(path==='frame'&&r.ok&&r.headers.get('Content-Type')==='image/jpeg')return r.blob()
+ const data=await r.json()
+ if(!r.ok)throw Error(data)
+ return data
+}
+function error(e){$('state').className='';$('state').textContent='Check connection';$('msg').textContent=e.name==='Error'?e.message:'No response. Check Windows and Tailscale.'}
+async function statusCheck(){
+ if(!token||busy)return
+ busy=true
+ try{const info=await api('status');update(info);$('nameplate').textContent=info.name;$('viewer').hidden=false;$('viewhelp').hidden=!!info.view;$('watch').hidden=!info.view;if(!info.view)pauseView('Off');$('desktop').hidden=false;$('tools').hidden=!info.desktop;$('disabled').hidden=info.desktop;$('pair').hidden=true;$('panel').hidden=false;$('state').className='live';$('state').textContent='● Connected'}catch(e){error(e)}finally{busy=false}
+}
+$('pair').onsubmit=async e=>{
+ e.preventDefault()
+ if(busy)return
+ busy=true
+ try{token=await api('pair',$('pin').value);sessionStorage.ultron=token;$('pin').value=''}catch(e){error(e)}finally{busy=false}
+ await statusCheck()
+}
+async function control(id,label){
+ if(busy)return
+ busy=true
+ try{await api('control',id);if(id==='stop')reset();$('msg').textContent=label+' · sent'}catch(e){error(e)}finally{busy=false}
+}
+$('stop').onclick=()=>{if(confirm('Stop access? You’ll need to restart Ultron on Windows.'))control('stop','Stop')}
+const pad=$('pad'),queue=[],points=new Map()
+let sending=false,tap=false,scrollDelta=0,start=0,travel=0
+const clamp=n=>Math.max(-300,Math.min(300,n))
+function enqueue(cmd,x=0,y=0){
+ if(!token||$('tools').hidden)return
+ const tail=queue[queue.length-1]
+ if(cmd==='move'&&tail?.cmd==='move'){
+  tail.x=clamp(tail.x+x);tail.y=clamp(tail.y+y);return
+ }
+ if(queue.length>=12){$('feedback').textContent='Wait for the laptop to catch up';return}
+ queue.push({cmd,x,y})
+ drain()
+}
+async function drain(){
+ if(sending)return
+ sending=true
+ try{
+  while(queue.length){
+   const {cmd,x,y}=queue.shift()
+   await api('input',cmd==='move'?'move:'+x+','+y:cmd)
+   if(cmd.startsWith('text:')&&$('typing').value===cmd.slice(5))$('typing').value=''
+   $('feedback').textContent=cmd.startsWith('text:')?'Text sent':''
+   await new Promise(resolve=>setTimeout(resolve,22))
+  }
+ }catch(e){queue.length=0;$('feedback').textContent=e.message}
+ finally{sending=false}
+}
+pad.oncontextmenu=e=>e.preventDefault()
+pad.onpointerdown=e=>{
+ if(e.button!==0)return
+ pad.setPointerCapture(e.pointerId)
+ points.set(e.pointerId,[e.clientX,e.clientY])
+ tap=points.size===1;start=Date.now();travel=scrollDelta=0
+ pad.classList.add('active')
+}
+pad.onpointermove=e=>{
+ const prev=points.get(e.pointerId)
+ if(!prev)return
+ const x=e.clientX-prev[0],y=e.clientY-prev[1]
+ points.set(e.pointerId,[e.clientX,e.clientY])
+ travel+=Math.hypot(x,y)
+ if(points.size===2){
+  scrollDelta+=y/2
+  if(Math.abs(scrollDelta)>=18){enqueue('scroll:'+Math.sign(scrollDelta));scrollDelta=0}
+ }else if(points.size===1&&travel>3){
+  tap=false;enqueue('move',clamp(Math.round(x*1.7)),clamp(Math.round(y*1.7)))
+ }
+}
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
+ if(!points.delete(e.pointerId))return
+ if(tap&&e.type==='pointerup'&&Date.now()-start<400)enqueue('left')
+ tap=false
+ if(!points.size)pad.classList.remove('active')
+}
+for(const id of ['left','right','enter','backspace'])$(id).onclick=()=>enqueue(id)
+$('send').onclick=()=>{
+ const value=$('typing').value
+ if(value&&!sending)enqueue('text:'+value)
+ else $('feedback').textContent=value?'Wait, then tap Send again':'Type something first'
+}
+$('typing').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('send').click()}}
+let generation=0,watching=false,frameURL=''
+function pauseView(message='Paused'){
+ generation++
+ watching=false
+ $('watch').textContent='View'
+ $('expand').hidden=true;$('tapLabel').hidden=true
+ if($('viewer').classList.contains('full'))$('expand').click()
+ $('tapEnable').checked=false
+ $('frame').hidden=true
+ $('frame').removeAttribute('src')
+ if(frameURL)URL.revokeObjectURL(frameURL)
+ frameURL=''
+ $('viewstate').textContent=message
+}
+async function showFrame(id){
+ if(id!==generation||!watching)return
+ try{
+  const blob=await api('frame')
+  if(id!==generation)return
+  const old=frameURL
+  frameURL=URL.createObjectURL(blob)
+  $('frame').src=frameURL
+  if(old)URL.revokeObjectURL(old)
+  $('frame').hidden=false;$('expand').hidden=false;$('tapLabel').hidden=!latest.desktop
+  $('viewstate').textContent='Live'
+  setTimeout(()=>showFrame(id),60)
+ }catch(e){if(id===generation)pauseView('Unavailable')}
+}
+$('watch').onclick=()=>{
+ if(watching)return pauseView()
+ watching=true
+ $('watch').textContent='Pause'
+ $('viewstate').textContent='Loading'
+ showFrame(++generation)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseView()})
+window.addEventListener('pagehide',()=>pauseView())
+const labels={files:'Explorer',notes:'Notepad',calc:'Calculator',paint:'Paint',previous:'Previous track',play:'Play or pause',next:'Next track',down:'Volume down',mute:'Toggle mute',up:'Volume up'}
+const sections=[
+ ['remote','Remote','M3 4h18v13H3zM8 21h8m-4-4v4'],
+ ['assistant','Assistant','M3 11v2m4-6v10m5-14v18m5-14v10m4-6v2'],
+ ['transfer','Files','M2 5h8l2 3h10v12H2zM2 11h20'],
+ ['routines','Routines','M13 2 4 14h7l-1 8 10-13h-8z'],
+ ['activity','Activity','M2 12h5l3-8 4 16 3-8h5']]
+const el=(tag,text,cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+const btn=(text,fn,cls='')=>{const n=el('button',text,cls);n.onclick=fn;return n}
+let current='remote',latest={},jobStamp='',eventStamp='',noticeTimer
+function notify(text){$('msg').textContent=text;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('msg').textContent='',3800)}
+for(const [id,title,path] of sections){
+ const b=btn(title,()=>{
+  if(id!=='remote')pauseView()
+  if(id!=='assistant')stopListening()
+  current=id
+  for(const [key] of sections){$(key).hidden=key!==id;$('nav'+key).classList.toggle('selected',key===id)}
+  if(id==='transfer')loadFiles()
+  window.scrollTo(0,0)
+ })
+ b.id='nav'+id;b.classList.toggle('selected',id===current)
+ b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden=true><path d="'+path+'"/></svg>')
+ document.querySelector('nav').append(b)
+}
+function update(info){
+ for(const [key,label] of Object.entries(info.extras||{})){
+  if(Object.hasOwn(labels,key))continue
+  labels[key]=label
+  $('action').add(new Option('Open '+label,key))
+ }
+ latest=info
+ const s=info.stats
+ $('metrics').replaceChildren()
+ for(const [label,v] of [['CPU',s.cpu],['Memory',s.ram],[s.charging?'Charging':'Battery',s.battery]]){
+  const block=el('div',label),meter=document.createElement('meter')
+  meter.max=100;meter.value=v??0;meter.setAttribute('aria-label',label)
+  block.append(el('strong',v==null?'—':v+'%'),meter);$('metrics').append(block)
+ }
+ document.querySelectorAll('#dial .reading').forEach((c,i)=>c.setAttribute('stroke-dashoffset',100-([s.cpu,s.ram,s.battery][i]||0)))
+ $('statsline').textContent=s.free+' GB free · '+s.clock
+ $('sessions').textContent=info.count+' of 4 sessions paired'
+ if(eventStamp&&info.events[0]!==eventStamp)notify(info.events[0])
+ eventStamp=info.events[0]
+ $('events').replaceChildren(...info.events.map(x=>el('div',x,'line')))
+ const stamp=JSON.stringify([info.jobs,info.armed])
+ if(stamp===jobStamp)return
+ jobStamp=stamp;$('jobs').replaceChildren()
+ for(const job of info.jobs){
+  const armed=info.armed.includes(job.name)
+  const line=el('div',job.name+(job.at?' · '+job.at+(armed?' daily':' paused'):''))
+  line.className='line'
+  line.append(el('p',job.steps.map(x=>labels[x]).join(' → ')))
+  const row=el('div','','row')
+  row.append(btn('Run',()=>jobCall('run',job.name),'primary'))
+  if(job.at)row.append(btn(armed?'Pause':'Enable',()=>jobCall('arm',job.name)))
+  row.append(btn('Edit',()=>{$('jobName').value=job.name;$('when').value=job.at;steps=[...job.steps];drawSteps()}),
+    btn('Delete',()=>{if(confirm('Delete '+job.name+'?'))jobCall('remove',job.name)}))
+  line.append(row);$('jobs').append(line)
+ }
+}
+let steps=[]
+for(const [id,label] of Object.entries(labels))$('action').add(new Option(label,id))
+function drawSteps(){
+ $('stepList').replaceChildren(...steps.map((id,i)=>btn((i+1)+' '+labels[id]+' ×',()=>{steps.splice(i,1);drawSteps()})))
+}
+$('addStep').onclick=()=>{if(steps.length<6)steps.push($('action').value);drawSteps()}
+async function jobCall(op,value){
+ try{await api(op,value);notify(op==='run'?'Routine sent':'Routines updated');await statusCheck();return true}
+ catch(e){notify(e.message);return false}
+}
+$('saveJob').onclick=async()=>{
+ const name=$('jobName').value.trim(),at=$('when').value
+ if(!name||!steps.length)return notify('Name the routine and add a step')
+ if(latest.jobs.some(j=>j.name===name)&&!confirm('Replace '+name+'?'))return
+ if(await jobCall('save',JSON.stringify({name,steps,at}))){steps=[];drawSteps();$('jobName').value='';$('when').value=''}
+}
+$('expand').onclick=()=>{
+ const full=$('viewer').classList.toggle('full')
+ $('expand').textContent=full?'Exit':'Expand'
+ if(full&&$('viewer').requestFullscreen)$('viewer').requestFullscreen().catch(()=>{})
+ if(!full&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){$('viewer').classList.remove('full');$('expand').textContent='Expand'}})
+$('frame').onclick=e=>{
+ if(!watching||!latest.desktop||!$('tapEnable').checked)return
+ const f=e.currentTarget,r=f.getBoundingClientRect(),scale=Math.min(r.width/f.naturalWidth,r.height/f.naturalHeight)
+ const x=(e.clientX-r.left-r.width/2)/(scale*f.naturalWidth)+.5,y=(e.clientY-r.top-r.height/2)/(scale*f.naturalHeight)+.5
+ if(x>=0&&x<=1&&y>=0&&y<=1)enqueue('click:'+Math.round(x*65535)+','+Math.round(y*65535))
+}
+async function loadFiles(){
+ try{
+ const files=await api('files')
+ $('downloads').replaceChildren(...files.map(name=>btn('↓  '+name,async()=>{
+  try{
+   const file=await api('download',name),url=URL.createObjectURL(file)
+   const a=el('a','Save '+name);a.href=url;a.download=name
+   $('downloads').prepend(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},60000)
+  }catch(e){notify(e.message)}
+ },'wide')))
+ if(!files.length)$('downloads').textContent='No supported files yet.'
+ }catch(e){notify(e.message)}
+}
+$('refresh').onclick=loadFiles
+$('upload').onclick=async()=>{
+ const f=$('pick').files[0]
+ if(!f||!f.size||f.size>12582912)return notify('Choose a file up to 12 MB')
+ $('upload').disabled=true;$('transferNote').textContent='Sending…'
+ try{
+  const r=await fetch('/upload',{method:'POST',headers:{'Content-Type':'application/octet-stream',Authorization:'Bearer '+token,'X-Name':btoa(unescape(encodeURIComponent(f.name)))},body:f,signal:AbortSignal.timeout(90000)})
+  const msg=await r.json()
+  if(!r.ok)throw Error(msg)
+  $('transferNote').textContent=f.name+' sent';$('pick').value=''
+ }catch(e){$('transferNote').textContent=e.message}finally{$('upload').disabled=false}
+}
+const turns=[]
+let mic=null,chatID=0
+function stopListening(){
+ if(mic){const old=mic;mic=null;old.abort()}
+ $('voice').classList.remove('active');$('voice').textContent='Listen'
+}
+function say(text,mine=false){
+ $('log').append(el('div',text,mine?'bubble mine':'bubble'))
+ $('log').scrollTop=$('log').scrollHeight
+ if(!mine&&$('speak').checked&&window.speechSynthesis){
+  speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))
+ }
+}
+function example(box,title,text){
+ $(box).append(btn(title,()=>{
+  $('question').value=text
+  $('guide').open=false
+  $('question').focus()
+ }))
+}
+for(const x of ['How much RAM is in use?','Open Downloads','Launch VS Code and open GitHub','Search Google for weather in Delhi','Search YouTube for guitar lessons','Play jazz on Spotify','Turn the volume up','Skip this song','Switch windows','New tab','Zoom in','Select all','Copy','Paste','Save','Type Hello world','Scroll down','Run Focus']){
+ example('examples',x,x)
+}
+$('guide').ontoggle=()=>{
+ if(!$('guide').open)return
+ $('available').replaceChildren()
+ for(const [key,label] of Object.entries(labels)){
+  if(key.includes(':')||['files','notes','calc','paint'].includes(key))example('available',label,'Open '+label)
+ }
+ for(const j of latest.jobs)example('available','Run '+j.name,'Run '+j.name)
+}
+async function ask(text){
+ if(!text||!token||$('ask').disabled)return
+ stopListening()
+ const id=chatID
+ $('question').value='';say(text,true)
+ const q=text.toLowerCase().replace(/[.,?!’']/g,'').replace(/^(?:hey )?ultron /,'').replace(/^(?:please |could you |can you )/,'').replace(/ please$/,'').trim()
+ if(/^(help|commands|show commands|what can you do|what can i say)$/.test(q)){
+  $('guide').open=true;return say('Choose a command above or tell me what you want to open.')
+ }
+ $('ask').disabled=true
+ try{
+  const plan=await api('plan',text)
+  if(id!==chatID||!token)return
+  if(plan.length){
+   const title=plan.map((step,i)=>(i+1)+'. '+step.title).join('\n')
+   if(!confirm('Run on '+latest.name+'?\n\n'+title))return say('Cancelled. Nothing was sent.')
+   let done=0
+   for(const step of plan){
+    if(id!==chatID||!token)break
+    try{await api(step.path,step.value);done++}
+    catch(e){return say('Stopped after '+done+' of '+plan.length+' steps. '+e.message)}
+    if(done<plan.length)await new Promise(resolve=>setTimeout(resolve,400))
+   }
+   if(id===chatID)say('Sent to Windows. '+plan.slice(0,done).map(x=>x.title).join('. ')+'.')
+   return
+  }
+ }catch(e){if(id===chatID)say(e.message);return}
+ finally{$('ask').disabled=false}
+ if(/\b(battery|cpu|ram|memory|disk|storage|system status)\b/.test(q)){
+  const s=latest.stats
+  return say('CPU '+s.cpu+'%, memory '+s.ram+'%, '+s.free+' GB free.'+(s.battery==null?'':' Battery '+s.battery+'%.'))
+ }
+
+ $('ask').disabled=true;$('ask').textContent='Thinking…'
+ try{
+  const reply=await api('chat',JSON.stringify([...turns.slice(-6),text]))
+  if(chatID===id){turns.push(text,reply);say(reply)}
+ }catch(e){if(chatID===id)say(e.message)}
+ finally{$('ask').disabled=false;$('ask').textContent='Send'}
+}
+$('ask').onclick=()=>ask($('question').value.trim())
+$('clearChat').onclick=()=>{chatID++;stopListening();turns.length=0;$('log').replaceChildren();window.speechSynthesis?.cancel()}
+$('voice').onclick=()=>{
+ if(mic)return stopListening()
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Speech){$('statusNote').textContent='Use the microphone on your iPhone keyboard, then tap Send.';return}
+ window.speechSynthesis?.cancel()
+ const rec=mic=new Speech();rec.lang='en-IN';rec.continuous=false
+ rec.onresult=e=>{
+  if(mic!==rec)return
+  const words=e.results[0][0].transcript.trim()
+  $('question').value=words
+  if(/^(hey )?ultron\b/i.test(words))ask(words.replace(/^(hey )?ultron[ ,]*/i,''))
+  else $('statusNote').textContent='Review the transcript and tap Send, or start with “Ultron”.'
+ }
+ rec.onerror=()=>{$('statusNote').textContent='Check microphone permission or use keyboard dictation.'}
+ rec.onend=()=>{if(mic===rec)stopListening()}
+ try{rec.start();$('voice').textContent='Stop listening';$('voice').classList.add('active')}
+ catch{stopListening();$('statusNote').textContent='Speech unavailable. Try keyboard dictation.'}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopListening();window.speechSynthesis?.cancel()}})
+
+statusCheck();setInterval(statusCheck,5000)
+</script></html>
